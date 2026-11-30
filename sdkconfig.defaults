@@ -1,0 +1,23 @@
+# Logs
+CONFIG_LOG_DEFAULT_LEVEL_INFO=y
+
+# HTTP server (длинный заголовок Authorization и запросы настроек)
+CONFIG_HTTPD_MAX_REQ_HDR_LEN=1024
+
+# SNTP: два сервера времени (pool.ntp.org и time.google.com), см. wg_tunnel.c
+CONFIG_LWIP_SNTP_MAX_SERVERS=2
+
+# Flash 4 МБ (ESP32-C3). Для ESP32-S3 значения переопределяет sdkconfig.defaults.esp32s3
+CONFIG_ESPTOOLPY_FLASHSIZE_4MB=y
+CONFIG_ESPTOOLPY_FLASHSIZE="4MB"
+
+# Partition table (два OTA-слота)
+CONFIG_PARTITION_TABLE_CUSTOM=y
+CONFIG_PARTITION_TABLE_CUSTOM_FILENAME="partitions.csv"
+
+# lwIP: хранить указатель esp_netif в netif->client_data, а не в netif->state.
+# Без этого коллбэк esp_netif трактует netif->state как esp_netif_t и падает (Load access fault)
+# при создании интерфейса WireGuard, у которого в state лежит своя структура.
+# LWIP_ESP_NETIF_DATA включается при CONFIG_ESP_NETIF_BRIDGE_EN (см. lwip/port/include/lwipopts.h).
+CONFIG_ESP_NETIF_BRIDGE_EN=y
+CONFIG_LWIP_NUM_NETIF_CLIENT_DATA=1
